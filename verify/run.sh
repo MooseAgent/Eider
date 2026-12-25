@@ -15,7 +15,7 @@ bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
 
 tlc() { # model config expected(pass|"invariant name")
     local out="$work/$2.out"
-    java -XX:+UseParallelGC -cp "$TLA2TOOLS" tlc2.TLC -workers auto -noGenerateSpecTE \
+    java -XX:+UseParallelGC -cp "$TLA2TOOLS" tlc2.TLC -workers 1 -noGenerateSpecTE \
         -metadir "$work/states" -config "tla/$2.cfg" "tla/$1.tla" >"$out" 2>&1 || true
     if [ "$3" = pass ]; then
         grep -q "No error has been found" "$out" && ok "tlc $2" || { bad "tlc $2"; tail -30 "$out"; }
