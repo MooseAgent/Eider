@@ -134,7 +134,7 @@ jobs:
           java-version: 25
       - name: Install TLA+ tools
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/tla2tools.jar" "$TLA2TOOLS_URL"
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/tla2tools.jar" "$TLA2TOOLS_URL"
           echo "$TLA2TOOLS_SHA256  $RUNNER_TEMP/tla2tools.jar" | sha256sum -c
           echo "TLA2TOOLS=$RUNNER_TEMP/tla2tools.jar" >> "$GITHUB_ENV"
       - name: Check models
@@ -157,7 +157,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ocaml ocamlbuild ocaml-findlib
           cd "$RUNNER_TEMP"
-          curl -fsSL -o proverif.tar.gz "$PROVERIF_URL"
+          curl -fsSL --retry 5 --retry-all-errors -o proverif.tar.gz "$PROVERIF_URL"
           echo "$PROVERIF_SHA256  proverif.tar.gz" | sha256sum -c
           tar xzf proverif.tar.gz
           (cd proverif2.05 && ./build -nointeract)
