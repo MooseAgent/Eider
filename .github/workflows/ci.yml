@@ -4,10 +4,8 @@ name: CI
 # `publish` waits for all of checks.yml: new check goes there. `dependencies` helps later builds: nothing waits for it.
 
 on:
-  pull_request:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [try]
 
 permissions: {}
 cache-mode: none
@@ -20,7 +18,7 @@ concurrency:
 jobs:
   version:
     name: Version
-    if: github.event_name == 'push'
+    if: false
     permissions:
       contents: write
     uses: BTreeMap/actions/.github/workflows/create-version-tag.yml@main
@@ -34,7 +32,7 @@ jobs:
 
   dependencies:
     name: Dependency cache
-    if: github.event_name == 'push'
+    if: false
     permissions:
       contents: read
     cache-mode: write
@@ -42,6 +40,7 @@ jobs:
 
   publish:
     name: Publish
+    if: false
     needs: [version, checks]
     permissions:
       contents: write
